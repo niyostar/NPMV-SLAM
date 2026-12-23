@@ -39,8 +39,15 @@ Across these three scenes, NPMV-SLAM improves average PSNR over Point-SLAM by **
 
 ## Windows setup
 
-1. Prepare a Python environment with the project dependencies. The reference environment uses Python 3.10 and PyTorch 2.4.0+cu121. Install a compatible CUDA toolkit with nvcc and Visual Studio Build Tools with the C++ workload.
-2. Open the Visual Studio x64 Developer Command Prompt and activate your Python environment. Set CUDA_HOME to the toolkit directory if needed and set TCNN_CUDA_ARCHITECTURES to your GPU compute capability without the decimal point.
+1. Install a compatible CUDA toolkit with nvcc and Visual Studio Build Tools with the C++ workload. In the Visual Studio x64 Developer Command Prompt, create the Conda environment from the repository root.
+
+   ~~~cmd
+   conda env create -f environment.yml
+   conda activate npmvslam
+   ~~~
+
+   The environment uses Python 3.10 and PyTorch 2.4.0+cu121.
+2. With the Conda environment active, set CUDA_HOME to the toolkit directory if needed and set TCNN_CUDA_ARCHITECTURES to your GPU compute capability without the decimal point.
 3. From the repository root, run the following command with the path to the tiny-cuda-nn source checkout. This builds the HashGrid encoder and the project CUDA extensions.
 
 ~~~cmd
