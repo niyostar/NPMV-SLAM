@@ -1,0 +1,6 @@
+inherit_from: configs/experiments/room0_track_full.yaml
+config_path: configs/experiments/room0_hashpoint.yaml
+rendering:
+  hashpoint_shared_ray: true
+data:
+  output: output/ablation/room0_hashpoint

@@ -1,0 +1,11 @@
+npmvslam
+This Windows distribution is derived from Point-SLAM.
+Copyright [2023] Erik Sandström, Yue Li, Luc Van Gool, Martin R. Oswald
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Changes in this distribution include the npmvslam package layout and CLI,
+single-process Windows tracking and mapping, batched RGB-D sampling,
+CUDA radius search and feature accumulation, HashGrid integration,
+evaluation tools and benchmark instrumentation. Baseline modules in
+experiments/original retain the upstream loop with adjusted import paths.
+Third-party dependencies retain their respective licenses.

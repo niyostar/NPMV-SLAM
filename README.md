@@ -1,0 +1,40 @@
+# NPMV-SLAM
+
+NPMV-SLAM is an RGB-D dense SLAM research project combining neural point-cloud features and multi-resolution hash encoding for tracking, mapping and differentiable rendering. This Windows CUDA source draft is exported from Git commit 9554996.
+
+The method is described in [the NPMV-SLAM paper](https://doi.org/10.3390/ijgi15050210). See NOTICE and LICENSE for source attribution and license information.
+
+## Release status
+
+This is a source-only research snapshot. Dependencies, datasets, pretrained weights and compiled CUDA extensions are excluded. Installation on a clean machine has not been verified. Review RELEASE_CHECKLIST.md before publication.
+
+## Reported Room0 experiment
+
+The full 2000-frame experiment used configs/experiments/room0_track_full.yaml, a two-block decoder and adaptive tracking. On an RTX 4070 it recorded 2399.59 seconds online, 0.4638 cm ATE RMSE, 34.02 dB PSNR, 0.9817 MS-SSIM and 0.0728 LPIPS. These figures describe a single run. Online time includes tracking and mapping and excludes final rendering and evaluation. Input data, seed, evaluation protocol and environment must match for reproducibility. Experiment outputs are not included.
+
+The default Replica configuration uses a five-block decoder. Select the experiment configuration explicitly to reproduce the reported setup.
+
+## Getting started
+
+The original environment used Windows, Python 3.10, PyTorch 2.4.0+cu121 and an NVIDIA RTX 4070. A compatible CUDA toolkit, Visual Studio Build Tools, tiny-cuda-nn source and other project dependencies are required. Build native modules with native/rebuild.cmd and pass it the path to a compatible tiny-cuda-nn source tree. Dependencies and build steps still need clean-machine verification.
+
+Set NPMVSLAM_PYTHON to your Python interpreter and pass the path to Replica room0.
+
+~~~powershell
+$env:NPMVSLAM_PYTHON = 'C:\path\to\python.exe'
+.\run_windows.cmd configs/experiments/room0_track_full.yaml --input_folder 'D:\Replica\room0' --frames 26 --no-refine --no-mesh --neighbor-cache-mb 0
+~~~
+
+Omit --frames 26, --no-refine and --no-mesh for a full sequence with refinement and mesh generation. See run.py --help and docs/tracking-experiment.md. The older docs/windows.md includes machine-specific paths and historical test statements.
+
+## Project layout
+
+- npmvslam/tracking and npmvslam/mapping contain the SLAM pipeline.
+- npmvslam/networks and npmvslam/rendering contain field decoding and volume rendering.
+- npmvslam/cuda and native contain CUDA interfaces and kernels.
+- configs/experiments contains experiment configurations.
+- tests contains functional and CUDA validation scripts.
+
+## Citation and license
+
+Please cite NPMV-SLAM using the publication metadata at the DOI above. The source tree contains an Apache-2.0 license and attribution details in NOTICE. Third-party dependencies, datasets, pretrained models and build tools have their own terms.

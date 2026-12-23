@@ -1,0 +1,6 @@
+inherit_from: configs/experiments/room0_2block.yaml
+config_path: configs/experiments/room0_2block_decay.yaml
+tracking:
+  lr_decay_final: 0.1
+data:
+  output: output/ablation/room0_2block_decay

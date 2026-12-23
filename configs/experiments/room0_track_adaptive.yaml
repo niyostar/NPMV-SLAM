@@ -1,0 +1,7 @@
+inherit_from: configs/experiments/room0_2block.yaml
+config_path: configs/experiments/room0_track_adaptive.yaml
+tracking:
+  trace_pose: true
+  early_step: 20
+data:
+  output: output/ablation/room0_track_adaptive

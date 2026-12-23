@@ -1,0 +1,10 @@
+inherit_from: configs/Replica/room0.yaml
+config_path: configs/experiments/room0_track_full.yaml
+model:
+  decoder_blocks: 2
+  decoder_skips: [0]
+tracking:
+  early_step: 20
+  trace_pose: true
+data:
+  output: output/ablation/room0_track_full

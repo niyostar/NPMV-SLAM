@@ -1,0 +1,10 @@
+inherit_from: configs/Replica/room0.yaml
+config_path: configs/experiments/room0_5block.yaml
+model:
+  decoder_blocks: 5
+  decoder_skips: [2]
+mapping:
+  adaptive_iters: false
+  iters: 150
+data:
+  output: output/ablation/room0_5block
