@@ -35,6 +35,8 @@ Download datasets separately and comply with their respective research terms:
 - [TUM RGB-D dataset downloads](https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download).
 - [ScanNet official dataset and access instructions](https://github.com/ScanNet/ScanNet). ScanNet requires an access agreement.
 
+A copy of the Replica room0 RGB-D sequence and trajectory is provided in the [room0 release](https://github.com/niyostar/NPMV-SLAM/releases/tag/room0-data-v1). Review the included research terms before use.
+
 For Replica room0, set --input_folder to the directory containing traj.txt and results/ with frame*.jpg and depth*.png.
 
 ## Project layout
