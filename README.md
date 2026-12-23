@@ -12,7 +12,7 @@ NPMV-SLAM combines **neural point-cloud features** with **learnable multi-resolu
 
 ### Qualitative comparison
 
-<a href="assets/replica_comparison.svg"><img src="assets/replica_comparison.svg" width="960" alt="Qualitative rendering comparison on Replica Room 0, Office 0, and Room 1"></a>
+<a href="assets/replica_comparison.png"><img src="assets/replica_comparison.png" width="960" alt="Qualitative rendering comparison on Replica Room 0, Office 0, and Room 1"></a>
 
 The comparison highlights the window grid in Room 0, the tablet display in Office 0, and the wooden cabinet in Room 1.
 
