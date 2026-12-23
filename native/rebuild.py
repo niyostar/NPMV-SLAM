@@ -1,8 +1,7 @@
 # Modified for npmvslam. See NOTICE for attribution and changes.
 """Compile the encoding-only tcnn extension and spatial index into a temporary folder.
 
-Run under the VS tools environment prepared by rebuild.cmd. The provided DLL and
-PYD already work on the original machine. This script only reads the Linux tree.
+Run under the Visual Studio and CUDA environment configured by rebuild.cmd.
 """
 from pathlib import Path
 import sys
@@ -34,6 +33,8 @@ with tempfile.TemporaryDirectory(prefix='ps_build_') as tmp:
     subprocess.run(['nvcc','-O3','-std=c++17','-arch=sm_'+arch,'-shared','-Xcompiler=/MD',
                     str(native/'gather.cu'),'-o',str(path/'gather.dll')],cwd=path,check=True)
     pyd=next((path/'compiled'/'tinycudann_bindings').glob('*.pyd'))
+    (target/'tinycudann_bindings').mkdir(parents=True, exist_ok=True)
+    shutil.copytree(build/'bindings/torch/tinycudann', target/'tinycudann', dirs_exist_ok=True)
     shutil.copyfile(pyd,target/'tinycudann_bindings'/pyd.name)
     shutil.copyfile(path/'point_grid.dll',native/'point_grid.dll')
     shutil.copyfile(path/'gather.dll',native/'gather.dll')
