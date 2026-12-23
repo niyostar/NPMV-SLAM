@@ -27,6 +27,16 @@ $env:NPMVSLAM_PYTHON = 'C:\path\to\python.exe'
 
 Omit --frames 26, --no-refine and --no-mesh for a full sequence with refinement and mesh generation. See run.py --help and docs/tracking-experiment.md. The older docs/windows.md includes machine-specific paths and historical test statements.
 
+## Datasets
+
+Download datasets separately and comply with their respective research terms:
+
+- [Replica Dataset and research terms](https://github.com/facebookresearch/Replica-Dataset). The rendered RGB-D Replica sequences used by this project are available through the [NICE-SLAM data instructions](https://github.com/cvg/nice-slam#replica). Cite the data source as requested there.
+- [TUM RGB-D dataset downloads](https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download).
+- [ScanNet official dataset and access instructions](https://github.com/ScanNet/ScanNet). ScanNet requires an access agreement.
+
+For Replica room0, set --input_folder to the directory containing traj.txt and results/ with frame*.jpg and depth*.png.
+
 ## Project layout
 
 - npmvslam/tracking and npmvslam/mapping contain the SLAM pipeline.
