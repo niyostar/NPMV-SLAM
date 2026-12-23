@@ -1,12 +1,41 @@
 # NPMV-SLAM
 
-NPMV-SLAM is an RGB-D dense SLAM research project combining neural point-cloud features and multi-resolution hash encoding for tracking, mapping and differentiable rendering.
+**Dense RGB-D SLAM Based on a Hybrid Representation of Neural Point Clouds and Multi-Resolution Voxels**
 
-The method is described in [the NPMV-SLAM paper](https://doi.org/10.3390/ijgi15050210). See NOTICE and LICENSE for source attribution and license information.
+[Paper · ISPRS International Journal of Geo-Information](https://doi.org/10.3390/ijgi15050210) · [Apache 2.0](LICENSE)
 
-## Core features
+## Overview
 
-The main contribution is a **hybrid neural scene representation**. NPMV-SLAM combines local features interpolated from neural points with continuous multi-resolution voxel features from a spatial hash grid. The combined features predict geometry and color. Differentiable RGB-D rendering then provides residuals for camera tracking and online mapping.
+NPMV-SLAM combines **neural point-cloud features** with **learnable multi-resolution hash positional encoding** for dense RGB-D SLAM. Neural points anchor local geometry and appearance, while the hash grid encodes continuous spatial features at multiple scales. The decoder combines these features to predict geometry and color. Differentiable RGB-D rendering provides residuals for camera tracking and online mapping.
+
+## Experiments on Replica
+
+### Qualitative comparison
+
+![Qualitative rendering comparison on Replica Room 0, Office 0, and Room 1](assets/replica_comparison.png)
+
+The comparison highlights the window grid in Room 0, the tablet display in Office 0, and the wooden cabinet in Room 1.
+
+### Quantitative rendering results
+
+Published results on Replica from [Table 3 of the NPMV-SLAM paper](https://www.mdpi.com/2220-9964/15/5/210#table_body_display_ijgi-15-00210-t003).
+
+| Method | Metric | Room 0 | Room 1 | Office 0 | Average |
+|---|---|---:|---:|---:|---:|
+| **NPMV-SLAM** | PSNR ↑ | **34.33** | **36.37** | **37.45** | **36.05** |
+| | SSIM ↑ | **0.987** | **0.977** | **0.985** | **0.983** |
+| | LPIPS ↓ | **0.127** | **0.109** | **0.096** | **0.111** |
+| Point-SLAM | PSNR ↑ | 31.21 | 33.99 | 35.21 | 33.47 |
+| | SSIM ↑ | 0.932 | 0.973 | 0.971 | 0.959 |
+| | LPIPS ↓ | 0.135 | 0.149 | 0.119 | 0.134 |
+| E-SLAM | PSNR ↑ | 27.54 | 29.55 | 29.83 | 28.97 |
+| | SSIM ↑ | 0.880 | 0.884 | 0.886 | 0.883 |
+| | LPIPS ↓ | 0.189 | 0.183 | 0.181 | 0.184 |
+| NICE-SLAM | PSNR ↑ | 19.26 | 21.63 | 21.46 | 20.78 |
+| | SSIM ↑ | 0.789 | 0.779 | 0.783 | 0.784 |
+| | LPIPS ↓ | 0.241 | 0.250 | 0.247 | 0.246 |
+
+Across these three scenes, NPMV-SLAM improves average PSNR over Point-SLAM by **2.58 dB**.
 
 ## Windows setup
 
